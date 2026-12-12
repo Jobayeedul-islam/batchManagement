@@ -24,16 +24,14 @@ class _TeacherSignupScreenState extends State<TeacherSignupScreen> {
       final cred = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: _email.text.trim(), password: _pw.text);
       user = cred.user!;
-      // Firestore rules accept this only if the code matches the secret on the server.
       await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
           .set({'role': 'teacher', 'code': _code.text.trim()});
-      if (mounted) Navigator.pop(context); // AuthGate switches to the teacher screen
+      if (mounted) Navigator.pop(context); 
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? 'Sign up failed');
     } on FirebaseException {
-      // Wrong code: remove the half-created account so it can't linger.
       await user?.delete();
       setState(() => _error = 'Invalid teacher code.');
     } finally {
