@@ -31,7 +31,11 @@ class _TeacherSignupScreenState extends State<TeacherSignupScreen> {
           .collection('users')
           .doc(user.uid)
           .set({'role': 'teacher', 'code': _code.text.trim()});
+<<<<<<< HEAD
       if (mounted) Navigator.pop(context);
+=======
+      if (mounted) Navigator.pop(context); 
+>>>>>>> bc610bba19fbe227a90a3e641dd6ecc42e6a898b
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? 'Sign up failed');
     } on FirebaseException {
