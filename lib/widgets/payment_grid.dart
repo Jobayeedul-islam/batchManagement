@@ -2,7 +2,20 @@ import 'package:flutter/material.dart';
 import '../models/student.dart';
 import '../services/db.dart';
 
-const _months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec'
+];
 
 class PaymentGrid extends StatefulWidget {
   final Student student;
@@ -20,13 +33,11 @@ class _PaymentGridState extends State<PaymentGrid> {
     final paid = widget.student.paidMonths.toSet();
     return Column(children: [
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => setState(() => _year--)),
-        Text('$_year', style: Theme.of(context).textTheme.titleLarge),
-        IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _year++)),
+        Text('$_year', style: TextStyle(fontSize: 25)),
       ]),
       Wrap(
-        spacing: 8,
-        runSpacing: 8,
+        spacing: 10,
+        runSpacing: 10,
         children: List.generate(12, (i) {
           final key = '$_year-${(i + 1).toString().padLeft(2, '0')}';
           final isPaid = paid.contains(key);
@@ -40,8 +51,9 @@ class _PaymentGridState extends State<PaymentGrid> {
           );
         }),
       ),
-      const SizedBox(height: 8),
-      Text('${paid.where((m) => m.startsWith('$_year')).length} of 12 months paid in $_year'),
+      
+      // Text(
+      //     '${paid.where((m) => m.startsWith('$_year')).length} of 12 months paid in $_year'),
     ]);
   }
 }

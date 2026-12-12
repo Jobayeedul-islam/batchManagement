@@ -44,7 +44,7 @@ class _StudentFormState extends State<StudentForm> {
       }
       if (mounted) Navigator.pop(context);
     } on FirebaseAuthException catch (e) {
-      _snack(e.code == 'email-already-in-use' ? 'That student ID already exists' : (e.message ?? 'Error'));
+      _snack(e.code == 'email already in use' ? 'That student ID already exists' : (e.message ?? 'Error'));
     } catch (e) {
       _snack('Error: $e');
     } finally {
@@ -57,7 +57,7 @@ class _StudentFormState extends State<StudentForm> {
   Widget _field(TextEditingController c, String label,
       {TextInputType? type, bool enabled = true, bool obscure = false, int minLen = 1}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 10),
       child: TextFormField(
         controller: c,
         enabled: enabled,
@@ -79,7 +79,7 @@ class _StudentFormState extends State<StudentForm> {
         key: _key,
         child: ListView(padding: const EdgeInsets.all(16), children: [
           _field(_name, 'Student name'),
-          _field(_sid, 'Student ID', enabled: !_editing),
+          _field(_sid, 'Student ID', enabled: _editing),
           _field(_wa, 'WhatsApp number', type: TextInputType.phone),
           _field(_pn, "Parent's name"),
           _field(_pp, "Parent's phone", type: TextInputType.phone),

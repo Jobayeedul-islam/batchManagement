@@ -57,7 +57,7 @@ class BatchListScreen extends StatelessWidget {
           final docs = snap.data!.docs;
           if (docs.isEmpty)
             return const Center(
-                child: Text('No batches yet. Tap + to add one.'));
+                child: Text('No batches yet'));
           return ListView(
             children: docs.map((d) {
               final m = d.data();

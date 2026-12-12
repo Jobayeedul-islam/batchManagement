@@ -33,20 +33,21 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(20),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(children: [
-              const Icon(Icons.school, size: 64),
-              const SizedBox(height: 8),
+              const Icon(Icons.school, size: 60),
+              const SizedBox(height: 10),
               Text('Batch Manager', style: Theme.of(context).textTheme.headlineMedium),
-              const SizedBox(height: 24),
+              // const Divider(),
+              const SizedBox(height: 20),
               TextField(
                 controller: _id,
                 decoration: const InputDecoration(
-                    labelText: 'Student ID (or teacher email)', border: OutlineInputBorder()),
+                    labelText: 'Student ID or teacher email', border: OutlineInputBorder()),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               TextField(
                 controller: _pw,
                 obscureText: true,
@@ -54,10 +55,10 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               if (_error != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.only(top: 10),
                   child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 15),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
@@ -70,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
               TextButton(
                 onPressed: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => const TeacherSignupScreen())),
-                child: const Text('Teacher? Create an account'),
+                child: const Text('Create an account'),
               ),
             ]),
           ),

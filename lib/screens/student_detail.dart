@@ -70,20 +70,24 @@ class StudentInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget row(IconData i, String l, String v) => ListTile(
         leading: Icon(i), title: Text(v.isEmpty ? '-' : v), subtitle: Text(l));
-    return ListView(padding: const EdgeInsets.all(8), children: [
-      row(Icons.badge, 'Student ID', student.studentId),
+    return ListView(padding: const EdgeInsets.all(10), children: [
+      row(Icons.school, 'Student ID', student.studentId),
+      const Divider(),
       row(Icons.person, 'Name', student.name),
-      row(Icons.chat, 'WhatsApp', student.whatsapp),
-      row(Icons.family_restroom, "Parent's name", student.parentName),
+      const Divider(),
+      row(Icons.phone, 'WhatsApp', student.whatsapp),
+      const Divider(),
+      row(Icons.person, "Parent's name", student.parentName),
+      const Divider(),
       row(Icons.phone, "Parent's phone", student.parentPhone),
       const Divider(),
       const Padding(
-        padding: EdgeInsets.all(8),
+        padding: EdgeInsets.all(10),
         child: Text('Fees paid',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
       ),
       Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(10),
           child: PaymentGrid(student: student, editable: editable)),
     ]);
   }
