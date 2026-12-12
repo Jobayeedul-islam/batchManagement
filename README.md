@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Batch Manager (Flutter + Firebase)
 
 ## Setup
@@ -12,3 +13,6 @@
 - Teacher logs in with email -> creates batches -> adds students (sets each student's password).
 - Student logs in with their Student ID + that password and sees only their own details and paid months.
 - Teacher taps month chips to mark fees paid/unpaid.
+=======
+# batchManagement
+>>>>>>> 11e4d66f15c5a1b12654d327d369452a9946eae1
